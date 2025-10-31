@@ -3,6 +3,7 @@ import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { toast } from 'react-toastify';
 import Header from '../../components/layout/Header';
+import { forgotPasswordAPI } from '../../services/authAPI';
 
 const ForgotPassword = () => {
   const [email, setEmail] = useState('');
@@ -12,8 +13,14 @@ const ForgotPassword = () => {
     e.preventDefault();
     setLoading(true);
     try {
-      // TODO: Call forgot password API
-      toast.success('Password reset link sent to your email!');
+      const response = await forgotPasswordAPI(email); // ✅ CALL REAL API
+      if (response.data.success) {
+        toast.success(response.data.message);
+
+        if (response.data.resetUrl) {
+          console.log('Reset URL:', response.data.resetUrl);
+        }
+      }
     } catch (error) {
       toast.error(error.response?.data?.message || error.message);
     } finally {
