@@ -10,8 +10,10 @@ import EndUserDashboard from './pages/endUser/EndUserDashboard';
 import ZoneUserDashboard from './pages/zoneUser/ZoneUserDashboard';
 import EnterpriseDashboard from './pages/enterprise/EnterpriseDashboard';
 import EndUserBills from './pages/endUser/EndUserBills';
+import EndUserMeterData from './pages/endUser/EndUserMeterData';
 import { useAuthStore } from './contexts/AuthContext';
 import { ToastContainer } from 'react-toastify';
+import { ThemeProvider } from './contexts/ThemeContext';
 import 'react-toastify/dist/ReactToastify.css';
 
 function App() {
@@ -28,50 +30,54 @@ function App() {
   };
   return (
     <>
-      <Router>
-        <Routes>
-          <Route path="/" element={<Navigate to="/login" />} />
-          <Route path="/login" element={<Login />} />
-          <Route path="/register" element={<Register />} />
-          <Route path="/forgot-password" element={<ForgotPassword />} />
-          <Route path="/reset-password/:token" element={<ResetPassword />} />
-          <Route path="/profile" element={<Profile />} />
+      <ThemeProvider>
+        <div className="min-h-screen bg-white dark:bg-gray-900 text-black dark:text-white transition-colors duration-300">
+          <Router>
+            <Routes>
+              <Route path="/" element={<Navigate to="/login" />} />
+              <Route path="/login" element={<Login />} />
+              <Route path="/register" element={<Register />} />
+              <Route path="/forgot-password" element={<ForgotPassword />} />
+              <Route path="/reset-password/:token" element={<ResetPassword />} />
+              <Route path="/profile" element={<Profile />} />
 
-          <Route
-            path="/endUser"
-            element={
-              <ProtectedRoute role="endUser">
-                <EndUserLayout />
-              </ProtectedRoute>
-            }
-          >
-            <Route index element={<EndUserDashboard />} />
-            <Route path="dashboard" element={<EndUserDashboard />} />
-            <Route path="bills" element={<EndUserBills />} />
-            {/* <Route path="meter-data" element={<EndUserMeterData />} />
-            <Route path="alerts" element={<EndUserAlerts />} />
-            <Route path="profile" element={<EndUserProfile />} /> */}
-          </Route>
+              <Route
+                path="/endUser"
+                element={
+                  <ProtectedRoute role="endUser">
+                    <EndUserLayout />
+                  </ProtectedRoute>
+                }
+              >
+                <Route index element={<EndUserDashboard />} />
+                <Route path="dashboard" element={<EndUserDashboard />} />
+                <Route path="bills" element={<EndUserBills />} />
+                <Route path="meter-data" element={<EndUserMeterData />} />
+                {/* <Route path="alerts" element={<EndUserAlerts />} />
+                <Route path="profile" element={<EndUserProfile />} /> */}
+              </Route>
 
-          <Route
-            path="/zoneUser"
-            element={
-              <ProtectedRoute role="zoneUser">
-                <ZoneUserDashboard />
-              </ProtectedRoute>
-            }
-          />
-          <Route
-            path="/enterprise"
-            element={
-              <ProtectedRoute role="enterprise">
-                <EnterpriseDashboard />
-              </ProtectedRoute>
-            }
-          />
-        </Routes>
-        <ToastContainer />
-      </Router>
+              <Route
+                path="/zoneUser"
+                element={
+                  <ProtectedRoute role="zoneUser">
+                    <ZoneUserDashboard />
+                  </ProtectedRoute>
+                }
+              />
+              <Route
+                path="/enterprise"
+                element={
+                  <ProtectedRoute role="enterprise">
+                    <EnterpriseDashboard />
+                  </ProtectedRoute>
+                }
+              />
+            </Routes>
+            <ToastContainer />
+          </Router>
+        </div>
+      </ThemeProvider>
     </>
   );
 }

@@ -29,11 +29,21 @@ const ForgotPassword = () => {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-gradient-to-b from-green-50 to-green-200">
+    <div
+      className="min-h-screen flex flex-col transition-colors duration-300 
+      bg-gradient-to-br from-green-50 to-green-200 
+      dark:from-gray-900 dark:to-gray-800 dark:text-white"
+    >
       <Header />
       <main className="flex-1 flex flex-col justify-center items-center px-4">
-        <div className="w-full max-w-md text-center bg-white/90 backdrop-blur-sm p-8 rounded-2xl shadow-lg border border-green-200/50">
-          <h2 className="text-2xl font-semibold text-gray-800 mb-8">Forgot Password</h2>
+        <div
+          className="w-full max-w-md text-center 
+  bg-white/90 dark:bg-gray-800/90 
+  backdrop-blur-sm p-8 rounded-2xl shadow-lg 
+  border border-green-200/50 dark:border-gray-700
+  transition-colors duration-300"
+        >
+          <h2 className="text-2xl font-semibold text-gray-800 mb-8 dark:text-white">Forgot Password</h2>
 
           <form onSubmit={handleSubmit} className="space-y-6">
             <div>
@@ -43,7 +53,12 @@ const ForgotPassword = () => {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 required
-                className="w-full h-12 bg-white border border-green-300 rounded-full px-5 placeholder:text-gray-500 outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent transition-all duration-200"
+                className="w-full h-12 bg-white dark:bg-gray-700 border 
+          border-green-300 dark:border-gray-600 rounded-full px-5 
+          placeholder:text-gray-500 dark:placeholder:text-gray-300 
+          text-gray-900 dark:text-white 
+          outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent 
+          transition-all duration-200"
               />
             </div>
 
@@ -58,7 +73,7 @@ const ForgotPassword = () => {
             <div className="text-center">
               <Link
                 to="/login"
-                className="text-sm text-gray-600 hover:text-green-700 hover:underline transition-colors"
+                className="text-sm text-gray-600 hover:text-green-700 hover:underline transition-colors dark:text-white hover:dark:text-green-400"
               >
                 Back to Login
               </Link>

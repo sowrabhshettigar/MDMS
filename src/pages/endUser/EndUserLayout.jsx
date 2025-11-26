@@ -13,13 +13,13 @@ const EndUserLayout = () => {
   ];
 
   return (
-    <div className="flex flex-col h-screen bg-gray-100">
+    <div className="flex flex-col h-screen bg-gray-100 dark:bg-gray-900 transition-colors duration-300">
       <Header />
       <div className="flex flex-1 pt-[41px]">
         <Sidebar items={sidebarItems} userType="endUser" />
-        <div className="flex-1 overflow-auto p-6">
+        <main className="flex-1 overflow-auto bg-gray-100 dark:bg-gray-900 p-6">
           <Outlet />
-        </div>
+        </main>
       </div>
     </div>
   );
