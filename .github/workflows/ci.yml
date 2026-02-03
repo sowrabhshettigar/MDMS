@@ -1,7 +1,0 @@
-name: deploy to vps
-
-on:
-  push:
-    branches: -main
-
-jobs:

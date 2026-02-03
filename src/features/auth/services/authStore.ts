@@ -1,12 +1,13 @@
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
+import { AuthState, User } from '../types';
 
-export const useAuthStore = create(
+export const useAuthStore = create<AuthState>()(
   persist(
     (set, get) => ({
       user: null,
       token: null,
-      login: (userData, authToken) => set({ user: userData, token: authToken }),
+      login: (user: User, token: string) => set({ user, token }),
       logout: () => set({ user: null, token: null }),
       getToken: () => get().token,
     }),

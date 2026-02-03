@@ -1,6 +1,5 @@
-import { useEffect } from 'react';
-import { ThemeContext } from '../contexts/ThemeContext.jsx';
 import { useContext } from 'react';
+import { ThemeContext } from '../context/ThemeContext';
 
 export const useTheme = () => {
   const context = useContext(ThemeContext);

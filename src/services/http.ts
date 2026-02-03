@@ -1,11 +1,11 @@
-// services/Api.js
 import axios from 'axios';
-import { useAuthStore } from '../contexts/AuthContext';
-const API = axios.create({
+import { useAuthStore } from '../features/auth/services/authStore';
+
+const http = axios.create({
   baseURL: 'http://localhost:5000/api',
 });
 
-API.interceptors.request.use(
+http.interceptors.request.use(
   (config) => {
     const token = useAuthStore.getState().token;
     if (token) {
@@ -18,7 +18,7 @@ API.interceptors.request.use(
   }
 );
 
-API.interceptors.response.use(
+http.interceptors.response.use(
   (response) => response,
   (error) => {
     if (error.response?.status === 401) {
@@ -29,4 +29,4 @@ API.interceptors.response.use(
   }
 );
 
-export default API;
+export default http;
