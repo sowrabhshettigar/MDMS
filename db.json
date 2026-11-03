@@ -1,0 +1,116 @@
+{
+    "dailyData": [
+        {
+            "time": "00:00",
+            "consumption": 30
+        },
+        {
+            "time": "03:00",
+            "consumption": 40
+        },
+        {
+            "time": "06:00",
+            "consumption": 20
+        },
+        {
+            "time": "09:00",
+            "consumption": 50
+        },
+        {
+            "time": "12:00",
+            "consumption": 80
+        },
+        {
+            "time": "15:00",
+            "consumption": 120
+        },
+        {
+            "time": "18:00",
+            "consumption": 130
+        },
+        {
+            "time": "21:00",
+            "consumption": 140
+        }
+    ],
+    "weeklyData": [
+        {
+            "time": "Mon",
+            "consumption": 200
+        },
+        {
+            "time": "Tue",
+            "consumption": 300
+        },
+        {
+            "time": "Wed",
+            "consumption": 230
+        },
+        {
+            "time": "Thu",
+            "consumption": 400
+        },
+        {
+            "time": "Fri",
+            "consumption": 360
+        },
+        {
+            "time": "Sat",
+            "consumption": 180
+        },
+        {
+            "time": "Sun",
+            "consumption": 220
+        }
+    ],
+    "monthlyData": [
+        {
+            "time": "Jan",
+            "consumption": 3000
+        },
+        {
+            "time": "Feb",
+            "consumption": 4000
+        },
+        {
+            "time": "Mar",
+            "consumption": 3500
+        },
+        {
+            "time": "Apr",
+            "consumption": 4200
+        },
+        {
+            "time": "May",
+            "consumption": 3300
+        },
+        {
+            "time": "Jun",
+            "consumption": 2500
+        },
+        {
+            "time": "Jul",
+            "consumption": 4500
+        },
+        {
+            "time": "Aug",
+            "consumption": 2800
+        },
+        {
+            "time": "Sep",
+            "consumption": 4300
+        },
+        {
+            "time": "Oct",
+            "consumption": 3600
+        },
+        {
+            "time": "Nov",
+            "consumption": 4100
+        },
+        {
+            "time": "Dec",
+            "consumption": 3700
+        }
+    ]
+}
