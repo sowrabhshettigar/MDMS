@@ -6,6 +6,7 @@ import {
   YAxis,
   CartesianGrid,
   Tooltip,
+  ResponsiveContainer,
 } from "recharts";
 
 import {
@@ -41,25 +42,44 @@ export const ConsumptionChart = () => {
   }, [period]);
 
   return (
-    <div className="flex flex-col w-lg">
-      <div className="flex items-center justify-between mb-4">
-        <h2 className="text-base font-bold">
+    <div className="flex h-full min-h-0 w-full flex-1 flex-col">
+      <div className="mb-2 flex shrink-0 items-center justify-between">
+        <h2 className="text-sm font-bold text-dark sm:text-base">
           Electricity Consumption Overview
         </h2>
         <div className="flex gap-2">
-          <button onClick={() => setPeriod("day")}>Day</button>
-          <button onClick={() => setPeriod("week")}>Week</button>
-          <button onClick={() => setPeriod("month")}>Month</button>
+          {(["day", "week", "month"] as const).map((value) => (
+            <button
+              key={value}
+              className={`rounded-lg px-3 py-1.5 text-sm font-medium capitalize transition-colors ${
+                period === value
+                  ? "bg-primary text-white"
+                  : "text-primary hover:bg-accent/20"
+              }`}
+              onClick={() => setPeriod(value)}
+            >
+              {value}
+            </button>
+          ))}
         </div>
       </div>
-      <div>
-        <LineChart width={600} height={300} data={chartData}>
-          <CartesianGrid strokeDasharray="3 3" />
-          <XAxis dataKey={"time"} />
-          <YAxis />
-          <Tooltip />
-          <Line type="monotone" dataKey="consumption" stroke="#8884d8" />
-        </LineChart>
+      <div className="min-h-[260px] w-full flex-1">
+        <ResponsiveContainer width="100%" height="100%">
+          <LineChart data={chartData}>
+            <CartesianGrid stroke="#98BF0A" strokeDasharray="3 3" />
+            <XAxis dataKey={"time"} stroke="#558C03" />
+            <YAxis stroke="#558C03" />
+            <Tooltip />
+            <Line
+              type="monotone"
+              dataKey="consumption"
+              stroke="#265902"
+              strokeWidth={3}
+              dot={{ fill: "#558C03" }}
+              activeDot={{ fill: "#98BF0A", stroke: "#265902", r: 6 }}
+            />
+          </LineChart>
+        </ResponsiveContainer>
       </div>
     </div>
   );
