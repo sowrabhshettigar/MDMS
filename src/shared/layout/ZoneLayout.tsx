@@ -1,7 +1,7 @@
 import { Outlet } from "react-router-dom";
 import { Sidebar } from "./Sidebar";
 
-export const AppLayout = () => {
+export const ZoneLayout = () => {
   return (
     <div className="flex h-screen flex-col bg-background text-dark">
       <header className="relative z-10 flex h-14 shrink-0 items-center justify-between bg-gradient-to-r from-dark via-primary to-secondary px-5 text-white shadow-md sm:px-7">

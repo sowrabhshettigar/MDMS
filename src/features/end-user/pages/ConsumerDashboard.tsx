@@ -2,7 +2,7 @@ import { DashboardHeader } from "../components/DashboardHeader";
 import { StatCard } from "../components/StatCard";
 import { ConsumptionChart } from "../components/ConsumptionChart";
 import { QuickActions } from "../components/QuickActions";
-export default function Dashboard() {
+export default function ConsumerDashboard() {
   return (
     <div className="flex h-full min-h-0 flex-col gap-3 bg-gradient-to-br from-background via-background to-accent/10 p-3 text-dark sm:p-4">
       <div className="shrink-0 overflow-hidden rounded-2xl bg-gradient-to-r from-primary to-secondary p-4 text-white shadow-md sm:px-6 sm:py-4">
